@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes the start vertex one, and the totalized Lean maps at zero do not affect this orbit.",
+      "clause": "positive-integers",
+      "conclusion": "Every positive integer is eligible as a visited vertex, with zero excluded from the coverage requirement.",
+      "definitions": "The source lists the positive integers starting at one, and Lean identifies exactly those naturals by 0 < x.",
+      "dependencies": "The carrier and positivity predicate use natural numbers and sets as imported by the frozen target.",
+      "hypotheses": "The same positivity predicate is used in the subset condition for S and the membership premise for x.",
+      "nonvacuity": "One belongs to the domain and the domain contains arbitrarily large naturals, so coverage is substantive.",
+      "quantifiers": "The positivity predicate delimits both the allowed set S and every universally quantified vertex x.",
+      "scope_and_credit": "Page 1 fixes the paper’s positive convention for natural numbers, which the manuscript names P.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rounding agrees for both parities and gives U(1) = 2 and D(1) = 1, preserving the graph loop at one.",
+      "clause": "up-and-down-steps",
+      "conclusion": "Lean gives the ceilings of 3x/2 and x/2 as U and D, respectively, and each result remains positive.",
+      "definitions": "For every natural m, natural division of m + 1 by two equals the ceiling of the real ratio m/2 by parity.",
+      "dependencies": "The correspondence uses natural division and the odd and even cases stated directly after equation (1.1).",
+      "hypotheses": "The source requires positive x. The two natural-numerator instances of the rounding identity are 3*x and x.",
+      "nonvacuity": "The steps are defined for all positive naturals and already give two distinct choices at the initial vertex.",
+      "quantifiers": "The two step rules apply at every positive vertex, without a parity restriction on which vertices may go up.",
+      "scope_and_credit": "Both step rules come from Vasilyev’s Definition 1.1 on page 2 and are used in Definition 2.2 on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set takes only down steps and all of P takes only up steps. The formula permits both choices of S.",
+      "clause": "fixed-membership-choice",
+      "conclusion": "For each fixed S the piecewise formula gives a single successor at each vertex and hence a deterministic map.",
+      "definitions": "The membership branch takes U at members and D at nonmembers, as in the two cases of equation (1.1).",
+      "dependencies": "Classical membership decides the branch in the Lean definition. Both branches use the frozen ceiling functions.",
+      "hypotheses": "The enclosing target requires S to be a subset of the positive integers and imposes no density or parity condition.",
+      "nonvacuity": "Admissible sets include the empty set and P, whose first steps from one are visibly different.",
+      "quantifiers": "One set S is fixed across all vertex and time quantifiers and the same membership choice applies at every visit.",
+      "scope_and_credit": "The pointwise membership rule is Vasilyev’s equation (1.1), with the original set of positive integers denoted by P.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero witnesses the visit to one for any S. Targets greater than one require a positive index.",
+      "clause": "nonnegative-iteration",
+      "conclusion": "A visit is equality of the value at an iterate with the given vertex, with the starting value counted.",
+      "definitions": "Lean’s function iterate applies the same T S n times, and its zero-fold iterate is the identity.",
+      "dependencies": "The target imports Mathlib.Logic.Function.Iterate, opens scoped Function and uses standard natural-number iteration.",
+      "hypotheses": "The input of the iterate is the fixed start one. Both branches preserve positivity along the orbit.",
+      "nonvacuity": "Allowing the initial visit still leaves the substantive condition that every other positive integer be reached.",
+      "quantifiers": "The visit index is a natural number chosen separately for each required positive vertex, with S held fixed.",
+      "scope_and_credit": "The orbit convention follows page 2 and the fixed start is from Question 7.4 on page 32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated value would make the orbit eventually periodic with finite range and could not cover the infinite domain.",
+      "clause": "covering-orbit",
+      "conclusion": "The Lean proposition states that the orbit of one for a single S visits every positive integer.",
+      "definitions": "The orbit is the sequence of iterates of one deterministic membership map as defined in Definition 1.1.",
+      "dependencies": "The proposition uses the frozen P, U, D and T, together with ordinary set membership and function iteration.",
+      "hypotheses": "The only set restriction is S ⊆ P. Coverage ranges over the positive domain and starts at one.",
+      "nonvacuity": "An admissible S can fail the condition. For the empty set the orbit is constantly one and misses two.",
+      "quantifiers": "The existential choice of S precedes the universal positive vertex x and then the existential visit index n.",
+      "scope_and_credit": "This is the existence proposition in Oleg Vasilyev’s Question 7.4, with the truth direction preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The down loop at one cannot belong to a simple ray. The next vertices two, three, five and eight are forced.",
+      "clause": "equivalent-spanning-ray",
+      "conclusion": "A covering orbit cannot repeat. Conversely a spanning ray starts at one and its distinct vertices determine compatible edge choices for a single S.",
+      "definitions": "Definition 2.2 gives the two directed edges at each vertex, and its rays are infinite paths of distinct vertices.",
+      "dependencies": "The equivalence uses the orbit dichotomy on page 2, Proposition 2.3(b) on pages 7–8 and the start argument in Question 7.4.",
+      "hypotheses": "If one were internal to a spanning ray, its predecessor would be two and its sole nonloop successor also two.",
+      "nonvacuity": "Vasilyev’s dictionary realizes each chosen ray as an orbit, while all-vertex coverage remains an extra requirement.",
+      "quantifiers": "Existence of one spanning ray corresponds to existence of one fixed S whose orbit reaches each positive vertex.",
+      "scope_and_credit": "The ray is Vasilyev’s equivalent formulation on page 32. Lean states the orbit formulation of the same question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9cb580d298720f8210521130ed3ef5f75da11e31270f2a49596ce7d8812672b9",
+  "repository": "lean4human/L4H-20261210-133513-F01F-VasilyevHamiltonianOrbitQuestion74",
+  "reviewer_operation": "site-review-v0-PSFtM5tsRBZJkhvDmvHJufY8ASUZy6gv_5ernuD8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the domain, both ceiling steps, the fixed membership choice, the starting point and nonnegative iteration, coverage of every positive integer and the equivalent spanning-ray formulation. In the forward direction a covering deterministic orbit has infinite range, so a repeated vertex is impossible. In the reverse direction the start is forced by the incoming edges at one and its only nonloop successor, and the ray selects a consistent S at each distinct vertex. Question 7.4 gives the forced prefix as a necessary condition for the same question.",
+  "source_digest": "af99cb75aa4839660460034321c6a4c700d0619076860a72cf14093d9ec3f001",
+  "target_id": "proposition"
+}
