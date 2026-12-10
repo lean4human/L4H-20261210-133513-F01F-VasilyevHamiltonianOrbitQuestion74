@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$.",
+      "id": "positive-integers",
+      "lean_fragment": "def VasilyevQuestion74.P : Set ℕ := {x | 0 < x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil,\\qquad\nD(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil,\\qquad",
+      "id": "up-and-down-steps",
+      "lean_fragment": "def VasilyevQuestion74.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The ceiling of one half, expressed using natural division. -/\ndef VasilyevQuestion74.D (x : ℕ) : ℕ := (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_S(x)=\n\\begin{cases}\nU(x) & x\\in S,\\\\\nD(x) & x\\notin S.\n\\end{cases}",
+      "id": "fixed-membership-choice",
+      "lean_fragment": "exact if x ∈ S then VasilyevQuestion74.U x else VasilyevQuestion74.D x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $T_S^n$ is the $n$-fold iterate and $T_S^0$ is the identity.",
+      "id": "nonnegative-iteration",
+      "lean_fragment": "∃ n : ℕ, (VasilyevQuestion74.T S)^[n] 1 = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a set $S\\subseteq P$ such that the orbit of $1$ under $T_S$ visits every positive integer?\n$$\n\\exists S\\subseteq P\\ \\forall x\\in P\\ \\exists n\\in\\mathbb{Z}_{\\ge 0},\\quad T_S^n(1)=x.\n$$",
+      "id": "covering-orbit",
+      "lean_fragment": "  ∃ S : Set ℕ, S ⊆ VasilyevQuestion74.P ∧\n    ∀ x : ℕ, x ∈ VasilyevQuestion74.P →\n      ∃ n : ℕ, (VasilyevQuestion74.T S)^[n] 1 = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does the directed up-down graph $G$ have a ray starting at $1$ that visits each vertex exactly once?",
+      "id": "equivalent-spanning-ray",
+      "lean_fragment": "  ∃ S : Set ℕ, S ⊆ VasilyevQuestion74.P ∧\n    ∀ x : ℕ, x ∈ VasilyevQuestion74.P →\n      ∃ n : ℕ, (VasilyevQuestion74.T S)^[n] 1 = x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c44877cc87040274b554bab5bc2738ce99b29097",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses positive integers inside the natural numbers and states coverage by one fixed set and a visit index for each vertex. The manuscript records the equivalent spanning-ray formulation.",
+      "credit": "Oleg Vasilyev posed Question 7.4 in arXiv:2611.20344v2, page 32, and gave its forced initial vertices. His Proposition 2.3(b) gives the ray and orbit correspondence and his Theorem 4.1(a) gives strong connectivity.",
+      "motivation": "Strong connectivity gives a directed route between any two positive integers. Vasilyev asks whether one fixed assignment of up and down choices can put every positive integer on a single orbit from one.",
+      "statement": "Does there exist a set $S\\subseteq P$ such that the orbit of $1$ under $T_S$ visits every positive integer?\n$$\n\\exists S\\subseteq P\\ \\forall x\\in P\\ \\exists n\\in\\mathbb{Z}_{\\ge 0},\\quad T_S^n(1)=x.\n$$\n\nEquivalently, does the directed up-down graph $G$ have a ray starting at $1$ that visits each vertex exactly once?",
+      "title": "Vasilyev’s Question 7.4 on an orbit from 1 visiting every positive integer"
+    },
+    "zh": {
+      "contribution": "形式化在自然数中刻画正整数，先固定一个升步集合，再对每个正整数要求存在访问时刻。手稿也给出等价的全覆盖射线表述。",
+      "credit": "奥列格·瓦西里耶夫在 arXiv:2611.20344v2 第 32 页提出问题 7.4，并给出必经前缀。该文命题 2.3(b) 建立射线与发散轨道的对应，定理 4.1(a) 证明升降图强连通。",
+      "motivation": "强连通性保证任意两个正整数之间存在有向路径。瓦西里耶夫进一步问，能否逐点固定升降方向，使从一出发的同一条轨道覆盖所有正整数。",
+      "statement": "是否存在集合 $S\\subseteq P$，使得从 $1$ 出发的 $T_S$ 轨道访问每个正整数？\n$$\n\\exists S\\subseteq P\\ \\forall x\\in P\\ \\exists n\\in\\mathbb{Z}_{\\ge 0},\\quad T_S^n(1)=x.\n$$\n\n等价地，有向升降图 $G$ 是否有一条从 $1$ 开始、恰好访问每个顶点一次的射线？",
+      "title": "从 1 出发的升降轨道能否遍历所有正整数（瓦西里耶夫问题 7.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133513-F01F-VasilyevHamiltonianOrbitQuestion74",
+  "review_scope": {
+    "boundary_cases": "At time zero the orbit has visited one. The down step at one is the graph loop, so a covering orbit must take the up step there.",
+    "correspondence": {
+      "conclusion": "There is one S for which every positive x equals the n-fold iterate of T_S at one for some n. This is equivalent to a directed ray visiting every vertex exactly once.",
+      "correspondence": "Positivity in Lean implements the paper’s domain. Natural division with a numerator increased by one realizes both ceilings. The membership branch and natural iterate express the paper’s deterministic orbit.",
+      "definitions": "The vertex set is P = {1, 2, 3, …}. The two steps are ceiling(3x/2) and ceiling(x/2), and membership in S chooses the first step. A ray is an infinite simple directed path.",
+      "hypotheses": "The chosen S is any subset of P and remains fixed throughout the orbit. The start is one, and the visit index is a nonnegative integer.",
+      "reviewer": "site-review-v0-PSFtM5tsRBZJkhvDmvHJufY8ASUZy6gv_5ernuD8",
+      "scope": "The target is the single existence question in §7, Question 7.4. The forced start and prefix are consequences for a hypothetical spanning ray.",
+      "source_statement": "Vasilyev’s Question 7.4 on page 32 asks whether the orbit of one under a single T_S can contain every positive integer and gives the equivalent spanning-ray question."
+    },
+    "dependencies": "The frozen Lean target uses Mathlib set membership and function iteration. The paper’s Definition 1.1 and Definition 2.2 supply the mathematics, and Proposition 2.3(b) supports the equivalent graph reading.",
+    "domains": "Vertices and the chosen set are restricted to positive integers, whereas the time variable ranges over all natural numbers including zero.",
+    "nonvacuity": "P is infinite and contains the start. The empty set is admissible and yields a constant orbit, so the coverage requirement has content.",
+    "preparer": "site-publication-c44877cc87040274b554bab5bc2738ce99b29097",
+    "reviewer": "site-review-v0-PSFtM5tsRBZJkhvDmvHJufY8ASUZy6gv_5ernuD8",
+    "source_sha256": "af99cb75aa4839660460034321c6a4c700d0619076860a72cf14093d9ec3f001",
+    "target_digest": "2c06f6f80d405d25120e726518d487a684c9bf6a1dd1c211dbe99d5a2f3a3c20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.4 under “Cycles,” printed and PDF p. 32. The question gives the orbit and spanning ray formulations and the forced prefix of a spanning ray.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.4 and showed that a spanning ray must start with $1,2,3,5,8$. Proposition 2.3(b) identifies rays with divergent orbits of the family, and Theorem 4.1(a) proves strong connectivity of $G$.",
+    "revision": "c44877cc87040274b554bab5bc2738ce99b29097",
+    "sha256": "af99cb75aa4839660460034321c6a4c700d0619076860a72cf14093d9ec3f001"
+  },
+  "source_digest": "af99cb75aa4839660460034321c6a4c700d0619076860a72cf14093d9ec3f001",
+  "sources": {
+    "README.md": {
+      "sha256": "af99cb75aa4839660460034321c6a4c700d0619076860a72cf14093d9ec3f001"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Basic\nimport Mathlib.Logic.Function.Iterate\n\nopen scoped Function\n\n/-- The positive integers inside the natural numbers. -/\ndef VasilyevQuestion74.P : Set ℕ := {x | 0 < x}\n\n/-- The ceiling of three halves, expressed using natural division. -/\ndef VasilyevQuestion74.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The ceiling of one half, expressed using natural division. -/\ndef VasilyevQuestion74.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- The step at a vertex is chosen by its membership in S. -/\nnoncomputable def VasilyevQuestion74.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion74.U x else VasilyevQuestion74.D x\n\n/-- The existence proposition asked in Question 7.4 of arXiv:2611.20344v2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ S : Set ℕ, S ⊆ VasilyevQuestion74.P ∧\n    ∀ x : ℕ, x ∈ VasilyevQuestion74.P →\n      ∃ n : ℕ, (VasilyevQuestion74.T S)^[n] 1 = x\n",
+    "state": "preparing",
+    "target_digest": "2c06f6f80d405d25120e726518d487a684c9bf6a1dd1c211dbe99d5a2f3a3c20"
+  },
+  "target_id": "proposition"
+}

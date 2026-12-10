@@ -24,6 +24,30 @@
           "value": "强连通性保证任意两个顶点之间都有有向路径。本题进一步问，能否逐点固定步进方向，使从 $1$ 出发的同一条轨道覆盖所有顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "At time zero the orbit has visited one. The down step at one is the graph loop, so a covering orbit must take the up step there.",
+        "correspondence": {
+          "conclusion": "There is one S for which every positive x equals the n-fold iterate of T_S at one for some n. This is equivalent to a directed ray visiting every vertex exactly once.",
+          "correspondence": "Positivity in Lean implements the paper’s domain. Natural division with a numerator increased by one realizes both ceilings. The membership branch and natural iterate express the paper’s deterministic orbit.",
+          "definitions": "The vertex set is P = {1, 2, 3, …}. The two steps are ceiling(3x/2) and ceiling(x/2), and membership in S chooses the first step. A ray is an infinite simple directed path.",
+          "hypotheses": "The chosen S is any subset of P and remains fixed throughout the orbit. The start is one, and the visit index is a nonnegative integer.",
+          "reviewer": "site-review-v0-PSFtM5tsRBZJkhvDmvHJufY8ASUZy6gv_5ernuD8",
+          "scope": "The target is the single existence question in §7, Question 7.4. The forced start and prefix are consequences for a hypothetical spanning ray.",
+          "source_statement": "Vasilyev’s Question 7.4 on page 32 asks whether the orbit of one under a single T_S can contain every positive integer and gives the equivalent spanning-ray question."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib set membership and function iteration. The paper’s Definition 1.1 and Definition 2.2 supply the mathematics, and Proposition 2.3(b) supports the equivalent graph reading.",
+        "domains": "Vertices and the chosen set are restricted to positive integers, whereas the time variable ranges over all natural numbers including zero.",
+        "evidence": {
+          "audit_sha256": "c9017787d394d948f1b42ec65fe3044ffed1446fe1784200e43df9e5bbd3816b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9cb580d298720f8210521130ed3ef5f75da11e31270f2a49596ce7d8812672b9"
+        },
+        "nonvacuity": "P is infinite and contains the start. The empty set is admissible and yields a constant orbit, so the coverage requirement has content.",
+        "preparer": "site-publication-c44877cc87040274b554bab5bc2738ce99b29097",
+        "reviewer": "site-review-v0-PSFtM5tsRBZJkhvDmvHJufY8ASUZy6gv_5ernuD8",
+        "source_sha256": "af99cb75aa4839660460034321c6a4c700d0619076860a72cf14093d9ec3f001",
+        "target_digest": "2c06f6f80d405d25120e726518d487a684c9bf6a1dd1c211dbe99d5a2f3a3c20"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "c44877cc87040274b554bab5bc2738ce99b29097",
         "sha256": "af99cb75aa4839660460034321c6a4c700d0619076860a72cf14093d9ec3f001"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c06f6f80d405d25120e726518d487a684c9bf6a1dd1c211dbe99d5a2f3a3c20"
     }
   }
